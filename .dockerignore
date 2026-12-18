@@ -1,0 +1,8 @@
+# 不要打包進映像：token、資料庫、舊程式、暫存檔
+.env
+data/
+*.db
+reference/
+__pycache__/
+.vscode/
+TODO.md

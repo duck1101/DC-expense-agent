@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    container_name: expense-bot
+    env_file: .env                 # DISCORD_TOKEN、CHANNEL_IDS、OLLAMA_MODEL
+    environment:
+      # 容器裡的 localhost 是容器自己，要連 Windows 上的 Ollama 得用 host.docker.internal
+      # （environment 會蓋過 .env 裡的同名設定）
+      OLLAMA_HOST: http://host.docker.internal:11434
+      DB_PATH: /app/data/expenses.db
+    volumes:
+      - ./data:/app/data           # 資料庫存在主機的 data/ 資料夾
+    restart: unless-stopped        # 當掉或電腦重開（Docker 啟動後）自動重啟
